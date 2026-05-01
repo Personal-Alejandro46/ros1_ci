@@ -1,0 +1,24 @@
+# simulation_ws/src/ros1_ci/docker-compose.yml
+version: '3.8'
+
+services:
+  tortoisebot_sim:
+    build:
+      context: ..          # simulation_ws/src/
+      dockerfile: ros1_ci/Dockerfile
+    image: tortoisebot_sim:latest
+    container_name: tortoisebot_sim
+
+    # Variáveis para interface gráfica
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - GAZEBO_MODEL_PATH=/ros1_ws/src/tortoisebot/tortoisebot_gazebo/models
+
+    # Acesso ao X11 do host
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /dev/dri:/dev/dri   # aceleração GPU (opcional)
+
+    network_mode: host      # ROS precisa de rede host para tópicos
+    privileged: true        # necessário para acesso a /dev
