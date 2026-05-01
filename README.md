@@ -5,7 +5,7 @@ bash start_jenkins.sh
 
 1. Inicie o serviço Jenkins:
 ```bash
-   sudo systemctl start jenkins
+   cd ~/webpage_ws && bash start_jenkins.sh
 ```
 
 2. Acesse o Jenkins em: `http://localhost:8080`

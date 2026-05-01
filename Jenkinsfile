@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t ros1_ci_image .'
+                sh 'docker build -t tortoisebot_waypoints .'
             }
         }
 
@@ -13,8 +13,8 @@ pipeline {
                 sh '''
                     docker run --rm \
                         --env DISPLAY=:0 \
-                        ros1_ci_image \
-                        /bin/bash -c "/ros1_ws/run_tests.sh"
+                        tortoisebot_waypoints \
+                        /bin/bash -c "rostest tortoisebot_waypoints tortoisebot_waypoints_test.launch"
                 '''
             }
         }
@@ -22,7 +22,7 @@ pipeline {
 
     post {
         always {
-            sh 'docker rmi ros1_ci_image || true'
+            sh 'docker rmi tortoisebot_waypoints || true'
         }
         success {
             echo 'Build e testes concluídos com sucesso!'

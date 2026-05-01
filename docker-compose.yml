@@ -2,12 +2,12 @@
 version: '3.8'
 
 services:
-  tortoisebot_sim:
+  tortoisebot_waypoints:
     build:
       context: ..          # simulation_ws/src/
       dockerfile: ros1_ci/Dockerfile
-    image: tortoisebot_sim:latest
-    container_name: tortoisebot_sim
+    image: tortoisebot_waypoints:latest
+    container_name: tortoisebot_waypoints
 
     # Variáveis para interface gráfica
     environment:

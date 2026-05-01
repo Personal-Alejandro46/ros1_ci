@@ -23,12 +23,10 @@ WORKDIR /ros1_ws/src
 COPY tortoisebot/ /ros1_ws/src/tortoisebot/
 
 # Clonar seu pacote de waypoints do Checkpoint 23
-RUN git clone https://github.com/Personal-Alejandro46/checkpoint_23_Unit_Testing_Task1.git
+COPY checkpoint_23_Unit_Testing_Task1/tortoisebot_waypoints/ /ros1_ws/src/tortoisebot_waypoints/
 
 # Build do workspace
 WORKDIR /ros1_ws
 RUN /bin/bash -c "source /opt/ros/noetic/setup.bash && catkin_make"
-
-# Copiar script de teste
-# COPY run_tests.sh /ros1_ws/run_tests.sh
-# RUN chmod +x /ros1_ws/run_tests.sh
+RUN sed -i 's|source "/opt/ros/$ROS_DISTRO/setup.bash"|source "/ros1_ws/devel/setup.bash"|g' /ros_entrypoint.sh
+CMD ["bash"]
